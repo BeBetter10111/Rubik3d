@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rubik3d"
+dynamic = ["version"]
+description = "Rubik 3x3 3D desktop game"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+license = { file = "LICENSE" }
+dependencies = [
+    "PyOpenGL==4.0.0",
+    "glfw==2.11.1",
+    "numpy==2.5.5",
+    "pillow==13.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff", "pyinstaller==6.22.3"]
+
+[tool.setuptools.dynamic]
+version = { attr = "rubik3d.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["*.md"]
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
