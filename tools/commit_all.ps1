@@ -4,9 +4,6 @@
 param([switch]$DryRun)
 $ErrorActionPreference = 'Stop'
 
-# Added at the end of every message. Set to '' to leave it out.
-$Trailer = 'Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>'
-
 # Messages for files committed for the first time; the order is the commit order.
 $Plan = [ordered]@{
     '.gitignore'                              = 'chore: ignore virtual environments and build output'
@@ -125,9 +122,7 @@ foreach ($file in $files) {
     Write-Host ('[{0}/{1}] {2}  <- {3}' -f $count, $files.Count, $message, $file)
     if ($DryRun) { continue }
     Invoke-Git add -- ":(literal)$file"
-    $arguments = @('commit', '--quiet', '-m', $message)
-    if ($Trailer) { $arguments += @('-m', $Trailer) }
-    Invoke-Git @arguments
+    Invoke-Git commit --quiet -m $message
 }
 
 if ($DryRun) {
